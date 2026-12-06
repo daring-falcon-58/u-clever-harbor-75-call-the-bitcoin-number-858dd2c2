@@ -1,0 +1,6 @@
+Call the Bitcoin number: one short call — a definite Bitcoin price number
+for 00:00 UTC on 8 December 2026 plus one sentence saying why price sits
+there. Read the soal first, then analyze with venue-native Binance data
+and a backtest before calling. Entry: $43,079, the Dec 5 daily close where
+the last 8 hourly closes cluster on dead volume after the $40,833 low held
+twice. Full analysis in ANALYSIS.md.

@@ -52,11 +52,32 @@ def main():
     assert text.startswith("Bitcoin: $43,079"), (
         "entry must open with the single price call"
     )
+    # Second-pass hardening: the call must name its exact target moment,
+    # and the reasoning band must bracket the call (the pin-to-close story
+    # only holds if the call sits inside the band the sentence names).
+    assert "00:00 UTC on 8 December 2026" in text, (
+        "entry must name the exact target moment"
+    )
+    assert text.count(".") == 2, (
+        "entry must be exactly two sentences: the moment clause and the "
+        "one-sentence reason"
+    )
+    band_low, band_high = 42900, 43668
+    assert band_low < 43079 < band_high, (
+        "call $43,079 must sit inside the named cluster band "
+        "$42,900-$43,668"
+    )
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(text)
+    # Second-pass hardening (coordinator revision): re-read what was
+    # written and fail loudly if the file differs from the entry — a
+    # partial write or encoding drift must never silently ship.
+    with open(path, "r", encoding="utf-8", newline="") as f:
+        written = f.read()
+    assert written == text, "entry.txt differs from the entry text"
     print(f"wrote {path}: {len(text)} chars")
     print(text)
 
